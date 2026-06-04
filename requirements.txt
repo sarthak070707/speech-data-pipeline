@@ -1,7 +1,7 @@
 # Runtime dependencies only. For dev/test tooling see requirements-dev.txt.
 
 # Acquisition
-yt-dlp>=2024.1.0
+yt-dlp>=2026.3.17
 
 # Diarization (heavy; needed only for `--backend pyannote`).
 # The `--backend mock` path and the test suite run without it.
