@@ -1,5 +1,5 @@
 # Development & CI tooling (not required at runtime).
-pytest>=7.0
+pytest>=9.0.3
 bandit>=1.7          # static security analysis
 pre-commit>=3.0      # local git hooks (secret scan, hygiene)
 python-dotenv>=1.0   # optional: load a local .env in development
