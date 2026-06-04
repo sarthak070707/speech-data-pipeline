@@ -1,0 +1,16 @@
+# Runtime dependencies only. For dev/test tooling see requirements-dev.txt.
+
+# Acquisition
+yt-dlp>=2024.1.0
+
+# Diarization (heavy; needed only for `--backend pyannote`).
+# The `--backend mock` path and the test suite run without it.
+# torch is pulled in transitively; for a specific CUDA/CPU build see
+# https://pytorch.org/get-started/locally/
+pyannote.audio>=3.1.0
+
+# Emotion/style tagging (heavy; needed only for `--emotion hf`).
+# Uses a public HuggingFace model - no token required. The `--emotion mock`
+# path and the test suite run without these.
+transformers>=4.30.0
+soundfile>=0.12.0

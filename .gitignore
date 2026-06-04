@@ -1,0 +1,46 @@
+# ───── Secrets (never commit) ─────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+
+# ───── Runtime artefacts (regenerated, never committed) ─────
+work/
+outputs/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.mp4
+*.rttm
+
+# ───── Python ─────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ───── ML model caches (large, machine-generated) ─────
+.cache/
+*.ckpt
+*.pt
+*.bin
+
+# ───── OS / editor ─────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+urls.txt

@@ -1,0 +1,8 @@
+# One URL or local media path per line. Lines starting with # are ignored.
+# Replace these with your own sources before running with --backend pyannote.
+#
+# Example (a Creative Commons / public-domain clip you have the right to use):
+# https://www.youtube.com/watch?v=YOUR_VIDEO_ID
+#
+# Or a local file already on disk:
+# ./samples/interview.mp3

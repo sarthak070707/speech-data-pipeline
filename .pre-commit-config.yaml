@@ -1,0 +1,19 @@
+# Install once:  pip install pre-commit && pre-commit install
+# These hooks run on every `git commit` and block common mistakes before they
+# ever reach GitHub.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks            # blocks commits containing secrets
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=2000"]  # blocks accidentally committing big artefacts/models
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+      - id: check-yaml

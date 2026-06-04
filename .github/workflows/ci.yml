@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Tests run on the mock backend, so the heavy ML deps are not needed here.
+      - run: pip install pytest
+      - run: pytest -v
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # gitleaks needs full history to scan past commits
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Static security analysis of our source. We skip the subprocess checks
+      # (B404/B603/B607) by using a medium severity threshold: we call a fixed
+      # binary (ffmpeg) with a list of args and shell=False, which is safe.
+      - name: Bandit (SAST)
+        run: |
+          pip install bandit
+          bandit -r src --severity-level medium
+
+      # Secret scanning across the whole repo and its history.
+      - name: Gitleaks (secret scan)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
