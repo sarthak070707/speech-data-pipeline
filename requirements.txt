@@ -13,4 +13,4 @@ pyannote.audio>=3.1.0
 # Uses a public HuggingFace model - no token required. The `--emotion mock`
 # path and the test suite run without these.
 transformers>=4.30.0
-soundfile>=0.12.0
+soundfile>=0.13.1
